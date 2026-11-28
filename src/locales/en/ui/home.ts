@@ -56,5 +56,7 @@ export default {
   'home.overview.transcends': 'Rebirths',
   'home.quick.aria': 'Quick actions',
   'home.quick.onboarding': 'Use the buttons below to jump to Build, Tech, Explore and Units pages.',
+  'home.quick.onboardingMobile':
+    'Use the buttons below to jump to Relics, Singularity Restart and Achievements pages.',
   'home.quick.tech': 'Tech',
 }

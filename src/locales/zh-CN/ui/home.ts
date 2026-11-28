@@ -55,5 +55,6 @@ export default {
   'home.overview.transcends': '转生',
   'home.quick.aria': '快速操作',
   'home.quick.onboarding': '点击下方按钮可快速进入建造、科技、探索、部队页面。',
+  'home.quick.onboardingMobile': '点击下方按钮可快速进入遗物、奇点重启、成就页面。',
   'home.quick.tech': '科技',
 }

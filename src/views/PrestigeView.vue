@@ -405,10 +405,12 @@ function cancelTranscend() {
   align-items: center;
   gap: var(--space-2);
   margin-top: var(--space-4);
+  flex-wrap: wrap; /* 窄屏英文：标题行放不下段位切换器时整件下移，不让 ×100 被容器裁掉 */
 }
 /* v0.86 无限天赋批量购买段位切换器（区标题行内） */
 .bulk-toggle {
   margin-left: auto;
+  flex-shrink: 0;
   --accent: var(--color-amber);
 }
 .infinite-badge {

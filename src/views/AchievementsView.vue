@@ -243,6 +243,8 @@ const bonusSummary = computed(() => {
   font-size: var(--text-xs);
   color: var(--color-amber);
   white-space: nowrap;
+  overflow: hidden; /* 不折行配对省略号：整行放不下时先换行（.ach-head），仍放不下才截断 */
+  text-overflow: ellipsis;
 }
 .ach-desc {
   font-size: var(--text-xs);
@@ -267,5 +269,7 @@ const bonusSummary = computed(() => {
   font-size: var(--text-xs);
   color: var(--color-t-tertiary);
   white-space: nowrap;
+  overflow: hidden; /* 不折行配对省略号：进度条压缩到 0 仍放不下时截断，不顶出卡片 */
+  text-overflow: ellipsis;
 }
 </style>

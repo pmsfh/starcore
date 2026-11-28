@@ -103,11 +103,13 @@ function claim(templateId: string) {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+  flex-wrap: wrap; /* 窄屏英文：标题 + 徽标一行放不下时徽标整行下移（右对齐），不顶出卡片 */
 }
 .checkin-badge {
   font-size: var(--text-xs);
   color: var(--color-t-secondary);
   white-space: nowrap;
+  margin-left: auto;
 }
 .checkin-badge.done {
   color: var(--color-quantum);

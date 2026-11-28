@@ -209,16 +209,30 @@ const rarityColor = relicRarityColor
   align-items: stretch;
   gap: var(--space-2);
   flex: 1;
+  /* 行内放不下「段位切换器 + 主按钮」时主按钮整件换行（独占一行并铺满），
+     320 窄屏选 ×10 / ×100 后文案变宽不再顶出弹窗 */
+  flex-wrap: wrap;
 }
-/* 主按钮不折行：窄屏下按钮被段位切换器挤到两行 */
+.enhance-actions .bulk-toggle {
+  flex-shrink: 0;
+}
+/* 主按钮不折行：窄屏下按钮被段位切换器挤到两行；
+   min-width 取内容宽，换行判定按完整文案计（写死 40px 会让按钮被压窄、文字溢出按钮框） */
 .enhance-actions .btn-primary {
   white-space: nowrap;
-  min-width: var(--touch-min);
+  min-width: max-content;
 }
 /* 操作行允许换行：320 窄屏下一行放不下段位切换器、主按钮与关闭按钮时，
    关闭按钮整行下移，不横向溢出弹窗内容框；按钮文字仍不折行 */
 .confirm-actions {
   flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  /* 移动端：操作区与关闭按钮各占一行（关闭按钮不再与被换行的主按钮并排拉伸） */
+  .confirm-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 .confirm-actions > .btn-ghost {
   white-space: nowrap;

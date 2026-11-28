@@ -178,13 +178,18 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  min-height: 44px; /* 面板项为移动端主要操作，命中高对齐 44 */
   padding: var(--space-3) var(--space-3);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   font-weight: 500;
+  line-height: 1.3;
   color: var(--color-t-secondary);
   transition: all var(--duration-fast) var(--ease-out);
-  white-space: nowrap;
+  white-space: normal; /* 长标签（英文 Singularity Restart）在条目内换行，不顶出面板 */
+}
+.more-item .icon {
+  flex-shrink: 0;
 }
 .more-item:hover {
   background: var(--color-hover);

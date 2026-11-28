@@ -9,7 +9,7 @@
  *
  * @vitest-environment jsdom
  */
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mountView, useViewTestHooks, vueRouterMock, focusTrapMock } from '@/tests/view-mount'
 import HomeView from './HomeView.vue'
 import { useGameStore } from '@/stores/game'
@@ -22,6 +22,18 @@ const mockPush = vi.fn()
 vi.mock('vue-router', () => vueRouterMock({ push: () => mockPush }))
 
 vi.mock('@/composables/useFocusTrap', () => focusTrapMock())
+
+// jsdom 无 matchMedia：QuickActions 经 useBreakpoint 取桌面/移动形态，matches 可变
+let mockMatches = true
+Object.defineProperty(window, 'matchMedia', {
+  writable: true,
+  value: (query: string) => ({
+    matches: mockMatches,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }),
+})
 
 describe('HomeView — 编排层', () => {
   useViewTestHooks()
@@ -165,5 +177,30 @@ describe('HomeView — DailyCard', () => {
     expect(wrapper.findAll('[data-testid="challenge-list"] .challenge-row').length).toBe(
       WEEK_CHALLENGE_COUNT
     )
+  })
+})
+
+describe('HomeView — 快速操作入口', () => {
+  useViewTestHooks()
+  afterEach(() => {
+    mockMatches = true
+  })
+
+  it('桌面端为四个主页面入口（建造 / 科技 / 探索 / 部队）', () => {
+    mockMatches = true
+    const wrapper = mountView(HomeView, {
+      stubs: { Transition: { template: '<div><slot /></div>' } },
+    })
+    const labels = wrapper.findAll('.quick-action-btn span').map((s) => s.text())
+    expect(labels).toEqual(['建造', '科技', '探索', '部队'])
+  })
+
+  it('移动端改为底栏主位没有的三页（遗物 / 奇点重启 / 成就）', () => {
+    mockMatches = false
+    const wrapper = mountView(HomeView, {
+      stubs: { Transition: { template: '<div><slot /></div>' } },
+    })
+    const labels = wrapper.findAll('.quick-action-btn span').map((s) => s.text())
+    expect(labels).toEqual(['遗物', '奇点重启', '成就'])
   })
 })

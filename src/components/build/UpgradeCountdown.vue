@@ -243,6 +243,8 @@ function toggleExpand() {
   font-weight: 500;
   color: var(--color-t-secondary);
   white-space: nowrap;
+  overflow: hidden; /* 不折行配对省略号：极窄屏放不下时截断，不顶出行框 */
+  text-overflow: ellipsis;
 }
 .countdown-text .cd-prefix {
   color: var(--color-t-tertiary);

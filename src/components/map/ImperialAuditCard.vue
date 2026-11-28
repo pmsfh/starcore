@@ -171,6 +171,8 @@ function toBattle(id: string) {
 .ia-pay {
   font-size: var(--text-sm);
   white-space: nowrap;
+  overflow: hidden; /* 不折行配对省略号 */
+  text-overflow: ellipsis;
 }
 
 @media (max-width: 390px) {

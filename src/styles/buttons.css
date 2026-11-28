@@ -156,6 +156,11 @@
   color: var(--accent, var(--color-core));
   background: color-mix(in srgb, var(--accent, var(--color-core)) 10%, transparent);
 }
+@media (max-width: 767px) {
+  .seg-btn {
+    min-height: var(--touch-min); /* 触屏档命中高对齐项目 40px 令牌（桌面保持紧凑档） */
+  }
+}
 
 /* ============================================================
    等宽分段选择器（v1.60 统一基座，自建造页扇区抽取并收敛）：
@@ -201,6 +206,15 @@
     flex: 1 1 auto;
     padding: var(--space-3) var(--space-3);
     font-size: var(--text-sm);
+  }
+}
+@media (max-width: 767px) {
+  /* 窄屏：标签允许换行而非省略号截断（英文「Energy Sector」三档视口都被截），
+     横向内边距收紧一档给文字让位 */
+  .seg-item {
+    padding: var(--space-2) var(--space-1);
+    white-space: normal;
+    line-height: 1.3;
   }
 }
 

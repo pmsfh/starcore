@@ -176,6 +176,7 @@ function toggleCollapsed() {
   color: var(--color-core);
   white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
   transition: opacity var(--duration-fast) var(--ease-out);
 }
 .side-nav.collapsed .brand-name {
