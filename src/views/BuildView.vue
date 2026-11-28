@@ -148,7 +148,7 @@ function tryUpgrade(id: string) {
       <li
         v-for="row in rows"
         :key="row.b.id"
-        class="build-card"
+        class="build-card card card-hover"
         :class="{ locked: !row.unlocked, 'flash-success': flashState[row.b.id] }"
         :style="{ '--flash-color': 'var(--color-core)' }"
       >
@@ -238,11 +238,8 @@ function tryUpgrade(id: string) {
   margin: 0;
   padding: 0;
 }
+/* 骨架四项与悬停抬升由全局 .card / .card-hover 承载，此处只留差异 */
 .build-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-line);
-  border-radius: var(--radius-lg);
-  padding: var(--space-3);
   box-shadow: var(--elevation-1);
   transition:
     transform var(--duration-base) var(--ease-out),
@@ -250,9 +247,7 @@ function tryUpgrade(id: string) {
     box-shadow var(--duration-base) var(--ease-out);
 }
 .build-card:not(.locked):hover {
-  transform: translateY(-2px);
   border-color: var(--color-border-glow);
-  box-shadow: var(--elevation-2), var(--glow-inset);
 }
 .build-card:not(.locked):active {
   transform: translateY(0) scale(0.98); /* 卡片按压回弹 */

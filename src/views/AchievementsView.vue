@@ -85,7 +85,7 @@ const bonusSummary = computed(() => {
         <div
           v-for="def in defs"
           :key="def.id"
-          class="ach-card"
+          class="ach-card card nested"
           :class="{ unlocked: ach.isUnlocked(def.id) }"
         >
           <div class="ach-icon-wrap">
@@ -191,13 +191,10 @@ const bonusSummary = computed(() => {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* 骨架四项由全局 .card.nested 承载，此处只留布局差异 */
 .ach-card {
   display: flex;
   gap: var(--space-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-line);
-  border-radius: var(--radius-md);
-  padding: var(--space-3);
 }
 .ach-card.unlocked {
   border-color: var(--color-quantum);

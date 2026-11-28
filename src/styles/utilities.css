@@ -124,6 +124,28 @@
 }
 
 /* ============================================================
+   卡面骨架（全局壳 + scoped 差异）
+   .card 页面级卡片取 lg 圆角，.card.nested 卡片内嵌套取 md 圆角；
+   只收底色 / 边框 / 圆角 / 内边距四项，优先级 (0,1,0) 低于 scoped (0,2,0)，
+   阴影、过渡、强调边等差异声明留在调用方
+   ============================================================ */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+}
+.card.nested {
+  border-radius: var(--radius-md);
+}
+/* 悬停抬升：位移 + 二级阴影 + 内发光三件套，锁定与已完成卡不抬升；
+   边框高亮与按压回弹按卡片差异由调用方 scoped 规则声明 */
+.card-hover:not(.locked):not(.completed):hover {
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-2), var(--glow-inset);
+}
+
+/* ============================================================
    Modal Overlay (全局通用)
    弹窗遮罩基础样式；各组件只需 class="modal-overlay"
    ============================================================ */

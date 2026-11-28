@@ -86,7 +86,7 @@ const overviewItems = computed<OverviewItem[]>(() => {
       <li
         v-for="item in overviewItems"
         :key="item.key"
-        class="ov-item"
+        class="ov-item card nested"
         :style="{ '--ov-color': item.color }"
       >
         <div class="ov-top">
@@ -109,12 +109,10 @@ const overviewItems = computed<OverviewItem[]>(() => {
   margin: 0;
   padding: 0;
 }
+/* 骨架四项由全局 .card.nested 承载，此处只留指标色左边条与差异；
+   悬停换底且阴影只取二级，与全局 .card-hover 不同，故保留在 scoped */
 .ov-item {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-line);
   border-left: 3px solid var(--ov-color, var(--color-core));
-  border-radius: var(--radius-md);
-  padding: var(--space-3);
   display: flex;
   flex-direction: row;
   align-items: center;

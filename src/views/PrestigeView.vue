@@ -117,7 +117,7 @@ function cancelTranscend() {
         <div
           v-for="node in buyoutNodes"
           :key="node.id"
-          class="tree-node"
+          class="tree-node card nested"
           :class="{
             purchased: node.level > 0,
             affordable: node.level === 0 && game.transcend.negativeEntropy.gte(node.cost),
@@ -167,7 +167,7 @@ function cancelTranscend() {
         <div
           v-for="node in infiniteNodes"
           :key="node.id"
-          class="tree-node infinite-node"
+          class="tree-node infinite-node card nested"
           :class="{
             purchased: node.level > 0,
             affordable: game.transcend.negativeEntropy.gte(nextCost(node)),
@@ -354,12 +354,8 @@ function cancelTranscend() {
     grid-column: span 2;
   }
 }
-.tree-node {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-line);
-  border-radius: var(--radius-md);
-  padding: var(--space-3);
-}
+/* 树节点骨架四项由全局 .card.nested 承载，scoped 只留购买态与可负担态的边框色；
+   无限树节点的琥珀左边条见 .infinite-node */
 .tree-node.purchased {
   border-color: var(--color-quantum);
 }

@@ -205,7 +205,7 @@ function onEnhanceFail(msg: string) {
         <div
           v-for="r in game.relics.owned"
           :key="r.instanceId"
-          class="relic-card"
+          class="relic-card card nested"
           :class="{
             'material-selected': fusion.isMaterialSelected(r),
             'material-disabled': !fusion.selectable(r),
@@ -357,14 +357,11 @@ function onEnhanceFail(msg: string) {
   color: var(--color-t-tertiary);
 }
 
-/* 图鉴卡 */
+/* 图鉴卡：骨架四项由全局 .card.nested 承载，此处只留稀有度左边条与差异；
+   悬停门控为 material-disabled 而非 locked，与全局 .card-hover 不同，故保留在 scoped */
 .relic-card {
   position: relative;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-line);
   border-left: 3px solid var(--c);
-  border-radius: var(--radius-md);
-  padding: var(--space-3);
   transition:
     transform var(--duration-base) var(--ease-out),
     box-shadow var(--duration-base) var(--ease-out);

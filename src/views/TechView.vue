@@ -115,7 +115,7 @@ function tryResearch(id: string) {
       <li
         v-for="{ tech, status, cost, affordable } in techRows"
         :key="tech.id"
-        class="tech-card"
+        class="tech-card card card-hover"
         :class="[status, { 'flash-success': flashState[tech.id] }]"
         :style="{ '--flash-color': 'var(--color-plasma)' }"
       >
@@ -194,11 +194,8 @@ function tryResearch(id: string) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* 骨架四项与悬停抬升由全局 .card / .card-hover 承载，此处只留差异 */
 .tech-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-line);
-  border-radius: var(--radius-lg);
-  padding: var(--space-3);
   box-shadow: var(--elevation-1);
   transition:
     opacity var(--duration-base),
@@ -207,9 +204,7 @@ function tryResearch(id: string) {
     box-shadow var(--duration-base) var(--ease-out);
 }
 .tech-card:not(.locked):not(.completed):hover {
-  transform: translateY(-2px);
   border-color: var(--color-border-glow);
-  box-shadow: var(--elevation-2), var(--glow-inset);
 }
 .tech-card:not(.locked):not(.completed):active {
   transform: translateY(0) scale(0.98); /* 卡片按压回弹 */

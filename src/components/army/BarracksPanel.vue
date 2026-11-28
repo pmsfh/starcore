@@ -158,7 +158,7 @@ const unitRows = computed(() =>
     <div
       v-for="row in unitRows"
       :key="row.def.id"
-      class="unit-card"
+      class="unit-card card card-hover"
       :class="{ locked: !row.unlocked, 'flash-success': flashState[row.def.id] }"
       :style="{ '--flash-color': 'var(--color-alert)' }"
     >
@@ -265,20 +265,15 @@ const unitRows = computed(() =>
 </template>
 
 <style scoped>
+/* 骨架四项与悬停抬升由全局 .card / .card-hover 承载，此处只留差异 */
 .unit-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-line);
-  border-radius: var(--radius-lg);
-  padding: var(--space-3);
   transition:
     transform var(--duration-base) var(--ease-out),
     border-color var(--duration-base),
     box-shadow var(--duration-base) var(--ease-out);
 }
 .unit-card:not(.locked):hover {
-  transform: translateY(-2px);
   border-color: var(--color-border-glow);
-  box-shadow: var(--elevation-2), var(--glow-inset);
 }
 .unit-card:not(.locked):active {
   transform: translateY(0) scale(0.98);

@@ -203,7 +203,7 @@ const weeklyBossTestid = computed(() => {
         <button
           v-for="s in availableStrongholds"
           :key="s.id"
-          class="stronghold-card"
+          class="stronghold-card card nested"
           :style="{ '--c': STRONGHOLD_TYPES[s.type].color }"
           @click="router.push('/battle/' + s.id)"
         >
@@ -387,15 +387,12 @@ const weeklyBossTestid = computed(() => {
     max-width: 68ch;
   }
 }
+/* 骨架四项由全局 .card.nested 承载，此处只留据点类型色左边条与差异 */
 .stronghold-card {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-line);
   border-left: 3px solid var(--c);
-  border-radius: var(--radius-md);
 }
 .stronghold-card:active {
   transform: scale(0.98);

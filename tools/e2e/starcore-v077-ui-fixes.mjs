@@ -1,6 +1,6 @@
 // 星核纪元 v0.77 专项回归：UI 修复项（16 项）
 // A. 首页宽度：route.meta 加宽 .content--wide（替代失效的 :deep 覆盖）
-// B. toast 渲染层级 z-index 300（读生效值）；五枚死样式已删除
+// B. toast 渲染层级 z-index 300（读生效值）；四枚死样式已删除（.card 已复用为全局卡面壳）
 // C. 未知据点 v-else 兜底 + 路由 catch-all
 // D. Escape 关弹窗（useFocusTrap onEscape）+ 焦点入弹窗
 // E. Icons 符号表全应用唯一挂载（无重复 symbol id）
@@ -84,7 +84,8 @@ console.log('== B. toast z-index + 死样式 ==');
   await page.waitForTimeout(400);
   const probe = await page.evaluate(() => {
     const dead = new Set();
-    const deadNames = ['.card', '.glow-core', '.glow-amber', '.shadow-card', '.no-scrollbar'];
+    // .card 原为无消费方的遗留类，现为九处卡面在用的全局骨架，自死样式清单移出
+    const deadNames = ['.glow-core', '.glow-amber', '.shadow-card', '.no-scrollbar'];
     for (const ss of document.styleSheets) {
       let rules = [];
       try {
@@ -102,7 +103,7 @@ console.log('== B. toast z-index + 死样式 ==');
     return { z: getComputedStyle(document.querySelector('.toast')).zIndex, dead: [...dead] };
   });
   check(`toast 渲染层级 z-index = 300（实际 ${probe.z}）`, probe.z === '300');
-  check(`五枚死样式已删除（残留 ${probe.dead.join(',') || '无'}）`, probe.dead.length === 0);
+  check(`四枚死样式已删除（残留 ${probe.dead.join(',') || '无'}）`, probe.dead.length === 0);
   await page.context().close();
 }
 

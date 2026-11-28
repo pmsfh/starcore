@@ -32,7 +32,7 @@ const game = useGameStore()
 </script>
 
 <template>
-  <div class="node-card" :class="{ completed, exploring, locked }">
+  <div class="node-card card card-hover" :class="{ completed, exploring, locked }">
     <div class="n-head">
       <div class="n-dot" :style="{ background: layerColor }"></div>
       <div class="n-name">{{ node.name }}</div>
@@ -87,11 +87,8 @@ const game = useGameStore()
 </template>
 
 <style scoped>
+/* 骨架四项与悬停抬升由全局 .card / .card-hover 承载，此处只留差异 */
 .node-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-line);
-  border-radius: var(--radius-lg);
-  padding: var(--space-3);
   box-shadow: var(--elevation-1);
   transition:
     transform var(--duration-base) var(--ease-out),
@@ -99,9 +96,7 @@ const game = useGameStore()
     box-shadow var(--duration-base) var(--ease-out);
 }
 .node-card:not(.locked):not(.completed):hover {
-  transform: translateY(-2px);
   border-color: var(--color-border-glow);
-  box-shadow: var(--elevation-2), var(--glow-inset);
 }
 .node-card:not(.locked):not(.completed):active {
   transform: translateY(0) scale(0.98); /* 卡片按压回弹 */
