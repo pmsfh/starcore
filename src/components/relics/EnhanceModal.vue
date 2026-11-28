@@ -215,4 +215,12 @@ const rarityColor = relicRarityColor
   white-space: nowrap;
   min-width: var(--touch-min);
 }
+/* 操作行允许换行：320 窄屏下一行放不下段位切换器、主按钮与关闭按钮时，
+   关闭按钮整行下移，不横向溢出弹窗内容框；按钮文字仍不折行 */
+.confirm-actions {
+  flex-wrap: wrap;
+}
+.confirm-actions > .btn-ghost {
+  white-space: nowrap;
+}
 </style>
