@@ -94,7 +94,7 @@ console.log('== B. symbol 总数守护 ==');
   await page.context().close();
 }
 
-// C. 背景星点表计数守护，
+// C. 背景星点表计数守护
 console.log('== C. 背景星点表计数 ==');
 {
   const page = await newSeededPage(browser, makeSave(), '/');
