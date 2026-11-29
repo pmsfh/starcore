@@ -64,7 +64,9 @@ describe('AchievementsView — 解锁与进度', () => {
 
     expect(wrapper.findAll('.ach-card.unlocked').length).toBe(1)
     expect(wrapper.findAll('.ach-done').length).toBe(1)
-    expect(wrapper.text()).toContain('✓ 已解锁')
+    // 对勾为 symbol 图标而非字符（文本不含 ✓）
+    expect(wrapper.text()).toContain('已解锁')
+    expect(wrapper.find('.ach-done use').attributes('href')).toBe('#i-ui-check')
     // 汇总计数更新
     expect(wrapper.find('.count-num').text()).toBe('1')
   })

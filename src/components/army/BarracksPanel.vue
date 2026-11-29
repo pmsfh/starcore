@@ -298,8 +298,8 @@ const unitRows = computed(() =>
   justify-content: center;
 }
 .u-name {
-  font-size: var(--text-sm);
-  font-weight: 600;
+  font-size: var(--text-card-name);
+  font-weight: var(--weight-card-name);
 }
 .rare-tag {
   font-size: var(--text-xs);
@@ -313,7 +313,8 @@ const unitRows = computed(() =>
   color: var(--color-t-secondary);
 }
 .u-desc {
-  font-size: var(--text-xs);
+  font-size: var(--text-card-aux);
+  font-weight: var(--weight-card-aux);
   color: var(--color-t-secondary);
   margin-bottom: var(--space-2);
 }

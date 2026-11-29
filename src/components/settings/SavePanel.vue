@@ -10,6 +10,7 @@ import { displayCommanderName } from '@/i18n/commander-name'
 import { computed, ref } from 'vue'
 import { useGameStore } from '@/stores/game'
 import ConfirmModal from '@/components/ui/ConfirmModal.vue'
+import Icon from '@/components/ui/Icon.vue'
 import { useToast } from '@/composables/useToast'
 import { useTimeout } from '@/composables/useTimeout'
 
@@ -179,7 +180,8 @@ function cancelHardReset() {
     </h2>
     <div class="warning-box">
       <p>
-        ⚠️ {{ t('save.importWarnLead') }}<strong>{{ t('save.importWarnStrong') }}</strong
+        <Icon class="inline-icon" name="i-ui-warning" size="xs" />{{ t('save.importWarnLead')
+        }}<strong>{{ t('save.importWarnStrong') }}</strong
         >{{ t('save.importWarnTail') }}。
       </p>
     </div>
@@ -198,7 +200,8 @@ function cancelHardReset() {
     </h2>
     <div class="warning-box">
       <p>
-        ⚠️ {{ t('save.clearWarnLead') }}<strong>{{ t('save.clearWarnStrong') }}</strong
+        <Icon class="inline-icon" name="i-ui-warning" size="xs" />{{ t('save.clearWarnLead')
+        }}<strong>{{ t('save.clearWarnStrong') }}</strong
         >{{ t('save.clearWarnTail') }}
       </p>
       <ul>

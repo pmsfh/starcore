@@ -116,7 +116,9 @@ describe('UpgradeCountdown 升级倒计时', () => {
     // 晶体：充足
     expect(rows[1].classes()).not.toContain('bottleneck')
     expect(rows[1].find('.d-status').classes()).toContain('ok')
-    expect(rows[1].find('.d-status').text()).toBe('✓')
+    // 充足行状态为 symbol 对勾（文本为空，use 指向 i-ui-check）
+    expect(rows[1].find('.d-status').text()).toBe('')
+    expect(rows[1].find('.d-status use').attributes('href')).toBe('#i-ui-check')
     expect(rows[1].find('.d-eta').text()).toBe(t('build.satisfied'))
 
     // 暗物质：手动

@@ -84,6 +84,18 @@
   --text-xl: 25px;
   --text-2xl: 31px;
 
+  /* 卡片文字三档：名称 / 要点 / 辅助，字号与字重成对引用；
+     列表卡（建造 / 科技 / 探索节点 / 转生节点 / 成就 / 遗物 / 兵种）的
+     名称行、效果与产出行、描述行按档取值，消费面见 docs/设计令牌规范.md §二 */
+  --text-card-name: 16px;
+  --weight-card-name: 600;
+  --text-card-key: 13px; /* 设计定值（介于 xs 与 sm 之间），同 --text-md 作非模数档登记 */
+  --weight-card-key: 500;
+  --text-card-aux: 12px;
+  --weight-card-aux: 400;
+  /* 数量档：资源数量（首页星核节点 / 顶栏资源胶囊），等宽数字防跳动 */
+  --text-amount: 18px;
+
   /* 层级（全局浮层自下而上阶梯；underlay 与 content 两档兼作组件内微层级。
      数值沿用登记前各处实值，阶梯表与消费面见 docs/设计令牌规范.md） */
   --z-underlay: 0;

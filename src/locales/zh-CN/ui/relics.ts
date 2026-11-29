@@ -28,7 +28,7 @@ export default {
   'relics.fusionPick': '选择材料',
   'relics.fusionResult': '产物：',
   'relics.fusionResultAria': '合成结果',
-  'relics.fusionSelecting': '✓ 选材中：点击图鉴卡加入材料（再点取消）',
+  'relics.fusionSelecting': '选材中：点击图鉴卡加入材料（再点取消）',
   'relics.fusionSuccessDesc': '材料已消耗，获得新遗物',
   'relics.fusionSuccessTitle': '合成成功',
   'relics.fusionTitle': '合成工坊',

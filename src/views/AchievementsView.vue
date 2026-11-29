@@ -100,7 +100,10 @@ const bonusSummary = computed(() => {
             <p class="ach-desc">{{ def.desc }}</p>
             <!-- 已解锁：时间戳；进行中：进度条 -->
             <div v-if="ach.isUnlocked(def.id)" class="ach-done">
-              ✓ {{ t('achievements.unlocked') }} · {{ unlockedDate(def) }}
+              <Icon class="inline-icon" name="i-ui-check" size="xs" />{{
+                t('achievements.unlocked')
+              }}
+              · {{ unlockedDate(def) }}
             </div>
             <template v-else>
               <div class="ach-progress">
@@ -123,9 +126,6 @@ const bonusSummary = computed(() => {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-}
-.page-title {
-  color: var(--color-quantum);
 }
 
 .summary-panel {
@@ -236,18 +236,20 @@ const bonusSummary = computed(() => {
   flex-wrap: wrap;
 }
 .ach-name {
-  font-size: var(--text-sm);
-  font-weight: 600;
+  font-size: var(--text-card-name);
+  font-weight: var(--weight-card-name);
 }
 .ach-reward {
-  font-size: var(--text-xs);
+  font-size: var(--text-card-key);
+  font-weight: var(--weight-card-key);
   color: var(--color-amber);
   white-space: nowrap;
   overflow: hidden; /* 不折行配对省略号：整行放不下时先换行（.ach-head），仍放不下才截断 */
   text-overflow: ellipsis;
 }
 .ach-desc {
-  font-size: var(--text-xs);
+  font-size: var(--text-card-aux);
+  font-weight: var(--weight-card-aux);
   color: var(--color-t-secondary);
   margin: var(--space-1) 0;
 }

@@ -107,9 +107,13 @@ console.log('== B. 终身计数档解锁态与进度条 ==');
   const darkCard = page.locator('.ach-card', { hasText: '暗流涌动' }).first();
   const progText = norm(await darkCard.locator('.progress-text').textContent());
   check(`未解锁成就显示进度 500/1K（实际 ${progText}）`, progText === '500/1K');
-  // 已解锁卡片显示时间戳
+  // 已解锁卡片显示对勾 symbol 与已解锁时间戳
   const e1 = page.locator('.ach-card', { hasText: '星火初燃' }).first();
-  check('已解锁卡片显示 ✓ 已解锁', (await e1.locator('.ach-done').textContent()).includes('已解锁'));
+  const doneIcon = await e1.locator('.ach-done use').getAttribute('href');
+  check(
+    `已解锁卡片显示对勾 symbol 与已解锁（href ${doneIcon}）`,
+    doneIcon === '#i-ui-check' && (await e1.locator('.ach-done').textContent()).includes('已解锁')
+  );
   await page.context().close();
 }
 

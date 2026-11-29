@@ -135,13 +135,52 @@ const srSummary = computed(() =>
   padding-top: calc(var(--space-6) + 150px);
 }
 /* 五角形舞台：五节点按坐标环绕（v1.41 中央圆移除后节点区承接点击跳建造页；
-   v1.42 节点图形改圆形，舞台随节点直径加宽加高） */
+   v1.42 节点图形改圆形，舞台随节点直径加宽加高）
+   轨道环：外环贯穿五节点圆心、内环琥珀色环绕星核，外环顶端一颗卫星随盘面
+   慢速公转，复用 spinRing 关键帧（两环与卫星均为伪元素，不增 DOM；
+   reduced-motion 走全局降级停转） */
 .hero-stage {
+  --orbit-r: 100px; /* 外环半径 = 五节点外接圆半径 */
   position: relative;
   width: 280px;
   height: 272px;
   cursor: pointer;
   transition: transform var(--duration-base) var(--ease-out);
+}
+.hero-stage::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - var(--orbit-r));
+  top: calc(50% - var(--orbit-r));
+  width: calc(var(--orbit-r) * 2);
+  height: calc(var(--orbit-r) * 2);
+  border: 1px solid color-mix(in srgb, var(--color-core) 22%, transparent);
+  border-radius: 50%;
+  /* 卫星：盘面顶端一枚 6px 量子绿光点，随盘面旋转即公转 */
+  background: radial-gradient(
+    circle at 50% 0,
+    var(--color-quantum) 0 2.5px,
+    color-mix(in srgb, var(--color-quantum) 35%, transparent) 3.5px,
+    transparent 6px
+  );
+  pointer-events: none;
+  animation: spinRing 60s linear infinite;
+  /* 起始相位偏移 32°（顶节点与右上节点之间，离两枚节点圆都留出间隙）：卫星首屏
+     不被顶节点遮住，打开即可见，并保持可见约两秒再转入下一枚节点背后；独立
+     rotate 属性与关键帧的 transform 旋转叠加，reduced-motion 下动画归零后卫星
+     仍停在偏移位，而不退回顶点藏进节点里 */
+  rotate: 32deg;
+}
+.hero-stage::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - var(--orbit-r) / 2);
+  top: calc(50% - var(--orbit-r) / 2);
+  width: var(--orbit-r);
+  height: var(--orbit-r);
+  border: 1px solid color-mix(in srgb, var(--color-amber) 32%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
 }
 .hero-stage:active {
   transform: scale(0.98);
@@ -162,12 +201,25 @@ const srSummary = computed(() =>
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--color-core) 14%, transparent) 0%,
-    color-mix(in srgb, var(--color-core) 6%, transparent) 45%,
+    color-mix(in srgb, var(--color-core) 25%, transparent) 0%,
+    color-mix(in srgb, var(--color-core) 10%, transparent) 45%,
     transparent 72%
   );
   pointer-events: none;
   animation: coreBreath 7s ease-in-out infinite;
+}
+/* 星核本体：光晕中央一枚青色核点（随光晕同盘呼吸） */
+.core-glow::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--color-core);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-core) 60%, transparent);
 }
 
 /* 五资源节点：圆形徽章（含零值弱化；新档四资源与暗物质长期为 0 呈弱化态） */
@@ -193,8 +245,9 @@ const srSummary = computed(() =>
   color: var(--c);
 }
 .node-value {
-  font-size: var(--text-sm);
+  font-size: var(--text-amount);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--color-t-primary);
   line-height: 1.2;
 }
@@ -210,7 +263,7 @@ const srSummary = computed(() =>
   line-height: 1.2;
 }
 .node-zero {
-  opacity: 0.35;
+  opacity: 0.55;
 }
 
 /* 五点坐标（正五角形顶点朝上，外接圆半径 R=100） */
@@ -276,6 +329,7 @@ const srSummary = computed(() =>
     height: 180px;
   }
   .hero-stage {
+    --orbit-r: 120px;
     width: 328px;
     height: 320px;
   }

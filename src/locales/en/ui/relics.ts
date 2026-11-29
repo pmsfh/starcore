@@ -27,7 +27,7 @@ export default {
   'relics.fusionResult': 'Result: ',
   'relics.fusionResultAria': 'Fusion result',
   'relics.fusionSelecting':
-    '✓ Selecting: click a collection card to add it as material (click again to cancel)',
+    'Selecting: click a collection card to add it as material (click again to cancel)',
   'relics.fusionSuccessDesc': 'Materials consumed; new relic obtained',
   'relics.fusionSuccessTitle': 'Fusion Successful',
   'relics.fusionTitle': 'Fusion Workshop',

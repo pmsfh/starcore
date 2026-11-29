@@ -101,9 +101,6 @@ function showFeedback(msg: string) {
   flex-direction: column;
   gap: var(--space-4);
 }
-.page-title {
-  color: var(--color-alert);
-}
 
 .power-bar {
   display: flex;

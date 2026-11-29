@@ -204,8 +204,11 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
 }
 .r-amount {
-  font-size: var(--text-sm);
+  font-size: var(--text-amount);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  /* 行盒沿用原 14px 字号乘 1.5 的 21px：数量档放大字号而不撑高胶囊，顶栏高度不变 */
+  line-height: calc(var(--text-sm) * 1.5);
   color: var(--color-t-primary);
 }
 /* 产出率字号优化：较数值更小、更淡，建立视觉层级；

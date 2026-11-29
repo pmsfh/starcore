@@ -65,7 +65,8 @@ function tryResearch(id: string) {
     <h2 class="page-title font-display">{{ t('tech.title') }}</h2>
     <p class="page-sub">{{ t('tech.subtitle') }}</p>
     <p v-if="game.autoResearch" class="auto-badge" :title="t('tech.protocolActive')">
-      ⚙ {{ t('tech.protocolOngoing') }}
+      <Icon name="i-ui-gear" size="xs" />
+      {{ t('tech.protocolOngoing') }}
     </p>
 
     <!-- onboarding -->
@@ -238,8 +239,8 @@ function tryResearch(id: string) {
   flex: 1;
 }
 .t-name {
-  font-size: var(--text-sm);
-  font-weight: 600;
+  font-size: var(--text-card-name);
+  font-weight: var(--weight-card-name);
 }
 .t-branch {
   font-size: var(--text-xs);
@@ -249,7 +250,8 @@ function tryResearch(id: string) {
 }
 
 .t-desc {
-  font-size: var(--text-xs);
+  font-size: var(--text-card-aux);
+  font-weight: var(--weight-card-aux);
   color: var(--color-t-secondary);
   margin-bottom: var(--space-2);
   line-height: 1.4;
@@ -262,7 +264,8 @@ function tryResearch(id: string) {
   margin-bottom: var(--space-2);
 }
 .eff-tag {
-  font-size: var(--text-xs);
+  font-size: var(--text-card-key);
+  font-weight: var(--weight-card-key);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--color-core) 8%, transparent);

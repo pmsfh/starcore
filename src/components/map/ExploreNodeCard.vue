@@ -121,8 +121,8 @@ const game = useGameStore()
 }
 .n-name {
   flex: 1;
-  font-size: var(--text-sm);
-  font-weight: 600;
+  font-size: var(--text-card-name);
+  font-weight: var(--weight-card-name);
 }
 .node-card.locked .n-name,
 .node-card.locked .n-desc {
@@ -132,7 +132,8 @@ const game = useGameStore()
   color: var(--color-quantum);
 }
 .n-desc {
-  font-size: var(--text-xs);
+  font-size: var(--text-card-aux);
+  font-weight: var(--weight-card-aux);
   color: var(--color-t-secondary);
   margin-bottom: var(--space-2);
   line-height: 1.4;

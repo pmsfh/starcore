@@ -6,6 +6,7 @@ import { computed } from 'vue'
 import { useGameStore } from '@/stores/game'
 import { localDateStr, CHALLENGE_TEMPLATES } from '@/stores/daily'
 import ProgressBar from '@/components/ui/ProgressBar.vue'
+import Icon from '@/components/ui/Icon.vue'
 
 const game = useGameStore()
 const checkedInToday = computed(() => game.daily.lastCheckIn === localDateStr())
@@ -82,7 +83,9 @@ function claim(templateId: string) {
           {{ t('home.daily.claim') }} +{{ c.rewardDark }} {{ t('resources.dark') }}
         </button>
         <span v-else-if="c.claimed" class="c-claimed">{{ t('home.daily.claimed') }}</span>
-        <span v-else class="c-reward font-mono">+{{ c.rewardDark }} ◆</span>
+        <span v-else class="c-reward font-mono"
+          >+{{ c.rewardDark }} <Icon name="i-res-dark" size="xs"
+        /></span>
       </div>
     </div>
   </div>
@@ -188,6 +191,9 @@ function claim(templateId: string) {
   flex-shrink: 0;
 }
 .c-reward {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   font-size: var(--text-xs);
   color: var(--color-amber);
   flex-shrink: 0;

@@ -218,7 +218,10 @@ function cancelTranscend() {
     >
       <h2 class="confirm-title font-display">{{ t('prestige.confirmTitle') }}</h2>
       <div class="warning-box">
-        <p>⚠️ {{ t('prestige.resetTitle') }}</p>
+        <p>
+          <Icon class="inline-icon" name="i-ui-warning" size="xs" />
+          {{ t('prestige.resetTitle') }}
+        </p>
         <ul>
           <li>{{ t('prestige.resetResources') }}</li>
           <li>{{ t('prestige.resetBuildings') }}</li>
@@ -227,7 +230,10 @@ function cancelTranscend() {
           <li>{{ t('prestige.resetStrongholds') }}</li>
           <li>{{ t('prestige.resetExplore') }}</li>
         </ul>
-        <p>✅ {{ t('prestige.keepTitle') }}</p>
+        <p>
+          <Icon class="inline-icon" name="i-ui-check" size="xs" />
+          {{ t('prestige.keepTitle') }}
+        </p>
         <ul>
           <li>{{ t('prestige.keepRelics') }}</li>
           <li>{{ t('prestige.keepNegEntropy') }}</li>
@@ -259,9 +265,6 @@ function cancelTranscend() {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-}
-.page-title {
-  color: var(--color-amber);
 }
 
 .neg-panel {
@@ -369,15 +372,17 @@ function cancelTranscend() {
   margin-bottom: var(--space-1);
 }
 .node-name {
-  font-size: var(--text-sm);
-  font-weight: 600;
+  font-size: var(--text-card-name);
+  font-weight: var(--weight-card-name);
 }
 .node-cost {
-  font-size: var(--text-xs);
+  font-size: var(--text-card-key);
+  font-weight: var(--weight-card-key);
   color: var(--color-amber);
 }
 .node-desc {
-  font-size: var(--text-xs);
+  font-size: var(--text-card-aux);
+  font-weight: var(--weight-card-aux);
   color: var(--color-t-secondary);
   margin-bottom: var(--space-2);
 }
@@ -388,7 +393,8 @@ function cancelTranscend() {
   margin-bottom: var(--space-2);
 }
 .node-eff {
-  font-size: var(--text-xs);
+  font-size: var(--text-card-key);
+  font-weight: var(--weight-card-key);
   padding: var(--space-1) var(--space-2);
   background: var(--color-elevated);
   border-radius: var(--radius-xs);

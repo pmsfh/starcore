@@ -80,6 +80,22 @@
     transform: translateY(0);
   }
 }
+/* 升级反馈：等级徽标沿 floatUp 轨迹上浮入场并短暂放大 1.2 后回落
+   （位移与缩放同属 transform，无法与 floatUp 叠加两个动画，故合并为一枚关键帧） */
+@keyframes levelPop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(1);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0) scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 /* actionPulse（v1.78）：光晕改为伪元素静态阴影，关键帧只驱动 opacity */
 @keyframes actionPulse {
   0%,

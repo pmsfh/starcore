@@ -15,6 +15,7 @@ import { resourceRows } from '@/lib/resource-rows'
 import { getUnit } from '@/data/units'
 import type { UnitId } from '@/data/units'
 import { RARITY_INFO, relicRarityColor } from '@/data/relics'
+import Icon from '@/components/ui/Icon.vue'
 import { useGameStore } from '@/stores/game'
 import type { BattleLogEntry } from '@/stores/combat'
 import type { BattleResult } from '@/composables/useBattleFlow'
@@ -70,7 +71,7 @@ const hasNoLoss = computed(
       </div>
       <div v-if="result.relic" class="relic-drop">
         <span class="rarity-tag" :style="{ color: relicRarityColor(result.relic.rarity) }">
-          🎁
+          <Icon name="i-ui-gift" size="xs" />
           {{
             t('battle.relicGainedLine', {
               name: result.relic.name,
@@ -163,6 +164,9 @@ const hasNoLoss = computed(
   text-align: center;
 }
 .rarity-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   font-size: var(--text-sm);
   font-weight: 600;
 }

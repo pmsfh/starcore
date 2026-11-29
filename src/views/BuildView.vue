@@ -105,7 +105,8 @@ function tryUpgrade(id: string) {
       </button>
     </div>
     <p v-if="game.autoBuild" class="auto-badge" :title="t('build.protocolActive')">
-      ⚙ {{ t('build.protocolOngoing') }}
+      <Icon name="i-ui-gear" size="xs" />
+      {{ t('build.protocolOngoing') }}
     </p>
 
     <!-- onboarding -->
@@ -275,16 +276,22 @@ function tryUpgrade(id: string) {
   background: var(--color-elevated);
   border-radius: var(--radius-pill);
 }
+/* 升级反馈：卡片闪光期间等级徽标上浮并短暂放大（与 flash-success 同窗 0.4s；
+   reduced-motion 由 base.css 全局规则统一降级） */
+.build-card.flash-success .b-level {
+  animation: levelPop var(--duration-slow) var(--ease-out);
+}
 .b-name {
-  font-size: var(--text-base);
-  font-weight: 600;
+  font-size: var(--text-card-name);
+  font-weight: var(--weight-card-name);
   margin-bottom: var(--space-1);
 }
 .build-card.locked .b-name {
   color: var(--color-locked); /* 锁定卡名称迁移 */
 }
 .b-desc {
-  font-size: var(--text-xs);
+  font-size: var(--text-card-aux);
+  font-weight: var(--weight-card-aux);
   color: var(--color-t-secondary);
   line-height: 1.4;
   margin-bottom: var(--space-2);
@@ -297,7 +304,8 @@ function tryUpgrade(id: string) {
   margin-bottom: var(--space-2);
 }
 .prod-tag {
-  font-size: var(--text-xs);
+  font-size: var(--text-card-key);
+  font-weight: var(--weight-card-key);
   font-family: var(--font-mono);
   color: var(--color-quantum);
   background: color-mix(in srgb, var(--color-quantum) 8%, transparent);

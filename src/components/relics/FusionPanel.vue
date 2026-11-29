@@ -40,7 +40,9 @@ function closeResult(fusion: RelicFusionApi) {
           data-testid="select-mode-button"
           @click="fusion.toggleSelectMode"
         >
-          {{ fusion.selectMode.value ? t('relics.fusionSelecting') : t('relics.fusionPick') }}
+          <Icon v-if="fusion.selectMode.value" class="inline-icon" name="i-ui-check" size="xs" />{{
+            fusion.selectMode.value ? t('relics.fusionSelecting') : t('relics.fusionPick')
+          }}
         </button>
         <div class="fusion-slots" data-testid="fusion-slots">
           <div

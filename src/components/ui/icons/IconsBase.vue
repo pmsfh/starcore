@@ -161,6 +161,62 @@
     <path d="M12 7v5l3 2" />
   </symbol>
   <symbol
+    id="i-ui-warning"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <!-- 通用概念：警告 / 不可逆操作提示（转生确认、存档导入与清空） -->
+    <path d="M10.3 4.2 2.6 17.6a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L14.7 4.2a2 2 0 0 0-3.6 0z" />
+    <path d="M12 9v4M12 17h.01" />
+  </symbol>
+  <symbol
+    id="i-ui-gift"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <!-- 通用概念：奖励（战利品 / 战斗结算） -->
+    <rect x="3" y="8" width="18" height="4" rx="1" />
+    <path d="M12 8v13" />
+    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+    <path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+  </symbol>
+  <symbol
+    id="i-ui-gear"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <!-- 通用概念：自动协议运行中（六齿方牙，与导航设置齿轮的八齿圆牙分形） -->
+    <path
+      d="M21.7 9.4 17.3 6.7 14.6 2.3 10.1 4.8 4.9 4.9 4.8 10.1 2.3 14.6 6.7 17.3 9.4 21.7 14 19.2 19.1 19.1 19.2 14z"
+    />
+    <circle cx="12" cy="12" r="3" />
+  </symbol>
+  <symbol
+    id="i-ui-set"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <!-- 通用概念：套装归属（遗物套装角标），嵌套菱形取「成套」之意 -->
+    <path d="M12 3l9 9-9 9-9-9z" />
+    <path d="M12 8l4 4-4 4-4-4z" />
+  </symbol>
+  <symbol
     id="i-nav-archive"
     viewBox="0 0 24 24"
     fill="none"

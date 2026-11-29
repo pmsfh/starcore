@@ -148,7 +148,8 @@ const weeklyBossTestid = computed(() => {
     <h2 class="page-title font-display">{{ t('map.title') }}</h2>
     <p class="page-sub">{{ t('map.subtitle') }}</p>
     <p v-if="game.autoExplore" class="auto-badge" :title="t('map.protocolActive')">
-      ⚙ {{ t('map.protocolOngoing') }}
+      <Icon name="i-ui-gear" size="xs" />
+      {{ t('map.protocolOngoing') }}
     </p>
 
     <!-- onboarding -->

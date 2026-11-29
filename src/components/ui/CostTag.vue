@@ -46,7 +46,8 @@ const items = computed(() =>
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  font-size: var(--text-xs);
+  font-size: var(--text-card-key);
+  font-weight: var(--weight-card-key);
   font-family: var(--font-mono);
 }
 .cost-tag.enough {

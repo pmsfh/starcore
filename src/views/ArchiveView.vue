@@ -36,9 +36,6 @@ import ArchiveBestiary from '@/components/archive/ArchiveBestiary.vue'
   flex-direction: column;
   gap: var(--space-4);
 }
-.page-title {
-  color: var(--color-quantum);
-}
 .page-sub {
   font-size: var(--text-sm);
   color: var(--color-t-secondary);

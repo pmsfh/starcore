@@ -4,6 +4,7 @@
 // B. fmt 进位：999.99B 升 1T、999.95M 边界升 1B、999.949M 不误升
 // C. 粒子 reduced-motion 运行时切换：reduce 停、恢复再启；初始 reduce 不生成
 // D. 断点行为不变：桌面侧栏 / 移动底栏（useBreakpoint 删死代码后）
+// E. 首页星核轨道公转与升级等级徽标动效：常态运行，reduced-motion 下均关闭
 import { launch, check, finish, newSeededPage } from './starcore-pwlib.mjs';
 
 function makeSave({ relics = [], equipped = [null, null, null, null], levels = {}, amounts = {} } = {}) {
@@ -151,6 +152,52 @@ console.log('== D. 断点行为不变 ==');
   check('移动渲染底栏（.bottom-nav）', (await page2.locator('.bottom-nav').count()) === 1);
   check('移动不渲染侧栏（.side-nav）', (await page2.locator('.side-nav').count()) === 0);
   await page2.context().close();
+}
+
+// E. 轨道公转与升级等级徽标动效的 reduced-motion
+console.log('== E. 轨道公转与升级动效 reduced-motion ==');
+{
+  const readOrbit = (page) =>
+    page.evaluate(() => {
+      const stage = document.querySelector('.hero-stage');
+      const before = getComputedStyle(stage, '::before');
+      const running = stage
+        .getAnimations({ subtree: true })
+        .some((a) => a.animationName === 'spinRing' && a.playState === 'running');
+      return { name: before.animationName, dur: parseFloat(before.animationDuration), running };
+    });
+  const page1 = await newSeededPage(browser, makeSave(), '/', { viewport: { width: 1280, height: 900 }, extraCtx: { reducedMotion: 'no-preference' } });
+  const orbitOn = await readOrbit(page1);
+  check(`常态下轨道盘面公转运行（${orbitOn.name} ${orbitOn.dur}s）`, orbitOn.name === 'spinRing' && orbitOn.dur >= 60 && orbitOn.running);
+  await page1.emulateMedia({ reducedMotion: 'reduce' });
+  await page1.waitForTimeout(100);
+  const orbitOff = await readOrbit(page1);
+  check(`切换 reduce 后公转关闭（时长 ${orbitOff.dur}s，运行中 ${orbitOff.running}）`, orbitOff.dur < 0.001 && !orbitOff.running);
+  await page1.context().close();
+
+  // 升级反馈：建造卡闪光期间等级徽标挂 levelPop；reduced-motion 下时长归零
+  for (const [tag, motion] of [['常态', 'no-preference'], ['reduce', 'reduce']]) {
+    const page2 = await newSeededPage(browser, makeSave(), '/build', { viewport: { width: 1280, height: 900 }, extraCtx: { reducedMotion: motion } });
+    await page2.locator('.build-card:not(.locked) .btn-primary.block').first().click();
+    const lv = await page2.evaluate(() => {
+      const el = document.querySelector('.build-card.flash-success .b-level');
+      if (!el) return null;
+      const cs = getComputedStyle(el);
+      return { name: cs.animationName, dur: parseFloat(cs.animationDuration), text: el.textContent.trim() };
+    });
+    check(`${tag}：升级后等级徽标存在且文案含 Lv.（${lv ? lv.text : '无'}）`, !!lv && lv.text.includes('Lv.'));
+    check(`${tag}：等级徽标动画 = levelPop（实际 ${lv ? lv.name : '无'}）`, !!lv && lv.name === 'levelPop');
+    check(`${tag}：等级徽标动画时长 ${lv ? lv.dur : '?'}s`, !!lv && (motion === 'reduce' ? lv.dur < 0.001 : lv.dur >= 0.3));
+    // playState：0.01ms 的单次动画在点击后的首帧仍报 running，等一帧再读才是终态
+    await page2.waitForTimeout(100);
+    const running = await page2.evaluate(() =>
+      [...document.querySelectorAll('.b-level')].some((el) =>
+        el.getAnimations().some((a) => a.animationName === 'levelPop' && a.playState === 'running'),
+      ),
+    );
+    check(`${tag}：等级徽标动画${motion === 'reduce' ? '不' : ''}运行（playState running ${running}）`, motion === 'reduce' ? !running : running);
+    await page2.context().close();
+  }
 }
 
 await finish(browser);

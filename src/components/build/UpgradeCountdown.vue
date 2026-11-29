@@ -17,6 +17,7 @@ import { computed, ref } from 'vue'
 import { useGameStore } from '@/stores/game'
 import { fmt } from '@/lib/format'
 import type { ResourceType } from '@/data/buildings'
+import Icon from '@/components/ui/Icon.vue'
 import {
   fmtDuration,
   useBuildCountdown,
@@ -171,7 +172,7 @@ function toggleExpand() {
             <span class="d-rate" :class="{ zero: r.status === 'manual' }">{{ fmtRateStr(r) }}</span>
             <span class="d-eta">{{ fmtEta(r) }}</span>
             <span class="d-status" :class="statusClass(r)">
-              <template v-if="r.status === 'sufficient'">✓</template>
+              <Icon v-if="r.status === 'sufficient'" name="i-ui-check" size="xs" />
               <template v-else-if="isBottleneck(r)">{{ t('build.bottleneck') }}</template>
               <template v-else-if="r.status === 'manual'">{{ t('build.manual') }}</template>
             </span>
@@ -384,6 +385,8 @@ function toggleExpand() {
   text-align: right;
 }
 .detail-row .d-status {
+  display: inline-flex;
+  align-items: center;
   font-size: var(--text-xs);
   font-weight: 600;
   padding: 1px var(--space-2);

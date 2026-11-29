@@ -1,6 +1,7 @@
 // 星核纪元 v0.83 专项：守护网 e2e（#23 锁定态调色五视图 + #20 symbol 总数）
 // A. --color-locked 调亮为 #6387ab 后，五视图锁定态文字实测色 = rgb(99,135,171)
-// B. 符号表挂载 123 个 symbol 且 id 无重复（与守恒脚本 SFC 真值同口径）
+// B. 符号表挂载 127 个 symbol 且 id 无重复（与守恒脚本 SFC 真值同口径）；四枚通用图标已挂载
+// C. 背景星点表 48 枚全部渲染
 import { launch, check, finish, newSeededPage } from './starcore-pwlib.mjs';
 
 function makeSave(opts = {}) {
@@ -84,8 +85,21 @@ console.log('== B. symbol 总数守护 ==');
     const ids = [...document.querySelectorAll('symbol[id]')].map((s) => s.id);
     return { total: ids.length, unique: new Set(ids).size };
   });
-  check(`symbol 挂载总数 = 123（实际 ${sym.total}）`, sym.total === 123);
+  check(`symbol 挂载总数 = 127（实际 ${sym.total}）`, sym.total === 127);
   check(`symbol id 无重复（唯一 ${sym.unique} / 总数 ${sym.total}）`, sym.unique === sym.total);
+  const common = await page.evaluate(() =>
+    ['i-ui-warning', 'i-ui-gift', 'i-ui-gear', 'i-ui-set'].filter((id) => !!document.getElementById(id)).length
+  );
+  check(`通用图标四枚已挂载（警告 / 奖励 / 齿轮 / 套装，实际 ${common}）`, common === 4);
+  await page.context().close();
+}
+
+// C. 背景星点表计数守护，
+console.log('== C. 背景星点表计数 ==');
+{
+  const page = await newSeededPage(browser, makeSave(), '/');
+  const stars = await page.evaluate(() => document.querySelectorAll('.star-field .star').length);
+  check(`背景星点渲染 48 枚（实际 ${stars}）`, stars === 48);
   await page.context().close();
 }
 

@@ -222,8 +222,8 @@ function onEnhanceFail(msg: string) {
               class="set-badge"
               :style="{ color: getSetByRelic(r.id)!.color }"
               :title="getSetByRelic(r.id)!.name"
-              >◆</span
-            >
+              ><Icon name="i-ui-set" size="xs"
+            /></span>
           </div>
           <div class="r-name">{{ r.name }}</div>
           <div class="r-desc">{{ r.desc }}</div>
@@ -307,9 +307,6 @@ function onEnhanceFail(msg: string) {
   flex-direction: column;
   gap: var(--space-4);
 }
-.page-title {
-  color: var(--color-amber);
-}
 
 /* 套装（v0.61）， */
 .sets-list {
@@ -382,6 +379,8 @@ function onEnhanceFail(msg: string) {
   opacity: 0.55;
 }
 .set-badge {
+  display: inline-flex;
+  align-items: center;
   margin-left: auto;
   font-size: var(--text-sm);
 }
@@ -476,7 +475,8 @@ function onEnhanceFail(msg: string) {
   gap: var(--space-2);
 }
 .r-desc {
-  font-size: var(--text-xs);
+  font-size: var(--text-card-aux);
+  font-weight: var(--weight-card-aux);
   color: var(--color-t-secondary);
   margin-bottom: var(--space-2);
 }
